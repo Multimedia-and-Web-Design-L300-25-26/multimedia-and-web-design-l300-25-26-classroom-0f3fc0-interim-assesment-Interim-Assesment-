@@ -1,8 +1,103 @@
+[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/bMYWKvYv)
 # Interim Assessment: Full-Stack Integration – Coinbase Clone
 
 In this assignment, you will integrate your cloned coinbase frontend with a backend API to build a functional cryptocurrency platform with authentication and dynamic data.
 
 You are required to implement the features using Node.js with MongoDB as the database. Create proper data models (schemas) and structure your project using best practices (models, routes, and controllers). All features must be exposed through RESTful APIs for the frontend to consume.
+
+## Backend Setup (Completed)
+
+The backend scaffold has been created in this repository with this structure:
+
+- `src/config/db.js`
+- `src/controllers/`
+- `src/middleware/`
+- `src/models/`
+- `src/routes/`
+- `src/services/` (business logic layer)
+- `src/app.js`
+- `src/server.js`
+
+### Project Architecture
+
+The backend follows a **layered architecture** pattern for maintainability and testability:
+
+```
+src/
+├── server.js           # Entry point; handles process events & server startup
+├── app.js              # Express app configuration, middleware setup, error handler
+├── config/
+│   └── db.js           # MongoDB connection
+├── models/             # Mongoose schemas (User, Crypto)
+├── routes/             # Route definitions (auth, user, crypto)
+├── controllers/        # Route handlers; delegate to services
+├── services/           # Business logic & data access (authService, cryptoService)
+└── middleware/
+    ├── authMiddleware.js   # JWT authentication & user injection
+    └── errorHandler.js     # Centralized error handling
+```
+
+**Layer Responsibilities:**
+
+1. **Server** (`src/server.js`): Bootstraps the app, handles uncaught exceptions
+2. **App** (`src/app.js`): Middleware registration, route mounting, error forwarding
+3. **Routes** (`src/routes/`): Define endpoints; pass requests to controllers
+4. **Controllers** (`src/controllers/`): Extract request data; call services; format responses
+5. **Services** (`src/services/`): Implement business logic; handle validation; throw structured errors
+6. **Middleware**: Authentication verification, centralized error formatting
+7. **Models**: Define schemas and validation rules
+
+**Error Handling:** Errors thrown in services are caught by controllers and forwarded to the centralized `errorHandler` middleware, which formats them as JSON before responding.
+
+### Installed Dependencies
+
+Runtime dependencies:
+
+- express
+- mongoose
+- dotenv
+- cors
+- cookie-parser
+- bcryptjs
+- jsonwebtoken
+- morgan
+
+Dev dependency:
+
+- nodemon
+
+### Run Locally
+
+1. Create your environment file:
+
+```bash
+cp .env.example .env
+```
+
+2. Update `.env` with your MongoDB URI and JWT secret.
+
+3. Start development server:
+
+```bash
+npm run dev
+```
+
+4. Production start:
+
+```bash
+npm start
+```
+
+### API Endpoints Implemented
+
+- `POST /register`
+- `POST /login`
+- `POST /logout`
+- `GET /profile` (protected)
+- `GET /crypto`
+- `GET /crypto/gainers`
+- `GET /crypto/new`
+- `POST /crypto`
 
 ## 1. Authentication System (JWT-Based)
 
